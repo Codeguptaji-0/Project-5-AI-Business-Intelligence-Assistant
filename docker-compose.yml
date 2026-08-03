@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  ai_bi_assistant:
+    build: .
+    container_name: ai_business_intelligence_assistant
+    ports:
+      - "8004:8000"
+    volumes:
+      - ./data:/app/data
+      - ./reports:/app/reports
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: always
